@@ -1,26 +1,22 @@
 {
   "id": "./index.html",
-  "name": "Spotify Style Media Player",
-  "short_name": "مشغل الوسائط",
-  "description": "Spotify-inspired multi-playlist audio & video player with advanced smart search, background-safe crossfade & visualizer, backup, cover art, liked songs, AR/EN/FR",
+  "name": "RajAudio",
+  "short_name": "RajAudio",
+  "description": "multi-playlist audio & video player with smart global search, background-safe crossfade, backup, cover art, liked songs, AR/EN/FR",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#121212",
-  "theme_color": "#121212",
+  "background_color": "#130a0e",
+  "theme_color": "#130a0e",
   "dir": "rtl",
   "lang": "ar",
   "icons": [
     {
-      "src": "./apple-touch-icon.png?v=12",
+      "src": "./apple-touch-icon.png?v=15",
       "sizes": "180x180",
       "type": "image/png"
     },
-    {
-      "src": "./icon-512.png?v=12",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
+    {"src":"./icon-512.png?v=15","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"./icon-maskable-512.png?v=15","sizes":"512x512","type":"image/png","purpose":"maskable"}
   ]
 }

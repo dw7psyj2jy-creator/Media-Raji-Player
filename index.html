@@ -5,41 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" content="#121212" id="metaThemeColor" />
-  <link rel="manifest" href="manifest.json?v=12" />
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=12" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
-  <title>Spotify Style Media Player</title>
+  <meta name="theme-color" content="#130a0e" id="metaThemeColor" />
+  <link rel="manifest" href="manifest.json?v=15" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=15" />
+  <title>RajAudio</title>
   <style>
     :root {
-      --bg: #121212;
-      --card: #181818;
-      --card-2: #242424;
-      --card-hover: #2a2a2a;
+      --bg: #130a0e;
+      --card: #1c1117;
+      --card-2: #2a1b23;
+      --card-hover: #35222d;
       --text: #ffffff;
       --muted: #b3b3b3;
-      --accent: #1db954;
-      --accent-2: #1ed760;
-      --accent-soft: rgba(29, 185, 84, 0.16);
-      --border: #282828;
+      --accent: #9b2247;
+      --accent-2: #c0305e;
+      --accent-soft: rgba(155, 34, 71, 0.16);
+      --border: #3a2530;
       --danger: #f15e6c;
       --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Tahoma, sans-serif;
       --list-font-size: 0.94rem;
     }
 
     [data-theme="spotify"] {
-      --bg: #121212;
-      --card: #181818;
-      --card-2: #242424;
-      --card-hover: #2a2a2a;
+      --bg: #130a0e;
+      --card: #1c1117;
+      --card-2: #2a1b23;
+      --card-hover: #35222d;
       --text: #ffffff;
       --muted: #b3b3b3;
-      --accent: #1db954;
-      --accent-2: #1ed760;
-      --accent-soft: rgba(29, 185, 84, 0.16);
-      --border: #282828;
+      --accent: #9b2247;
+      --accent-2: #c0305e;
+      --accent-soft: rgba(155, 34, 71, 0.16);
+      --border: #3a2530;
     }
 
     [data-theme="oled"] {
@@ -49,9 +46,9 @@
       --card-hover: #222222;
       --text: #ffffff;
       --muted: #a3a3a3;
-      --accent: #1ed760;
-      --accent-2: #22e568;
-      --accent-soft: rgba(30, 215, 96, 0.18);
+      --accent: #c0305e;
+      --accent-2: #c0305e;
+      --accent-soft: rgba(192, 48, 94, 0.18);
       --border: #1e1e1e;
     }
 
@@ -73,11 +70,11 @@
       --card: #ffffff;
       --card-2: #ebebef;
       --card-hover: #e2e2e8;
-      --text: #121212;
+      --text: #130a0e;
       --muted: #5e5e66;
-      --accent: #169c46;
-      --accent-2: #1db954;
-      --accent-soft: rgba(22, 156, 70, 0.14);
+      --accent: #7d1a39;
+      --accent-2: #9b2247;
+      --accent-soft: rgba(125, 26, 57, 0.14);
       --border: #dcdce2;
     }
 
@@ -108,7 +105,7 @@
       margin: 0;
       padding: env(safe-area-inset-top) 14px calc(env(safe-area-inset-bottom) + 28px);
       font-family: var(--font-family);
-      background: linear-gradient(180deg, rgba(29, 185, 84, 0.12) 0%, var(--bg) 280px);
+      background: linear-gradient(180deg, rgba(155, 34, 71, 0.12) 0%, var(--bg) 280px);
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.45;
@@ -206,7 +203,7 @@
     button.primary {
       background: var(--accent);
       border-color: var(--accent);
-      color: #000000;
+      color: #ffffff;
       font-weight: 800;
     }
 
@@ -227,7 +224,7 @@
 
     button.active-mode, select.active-mode {
       color: var(--accent);
-      border-color: rgba(29, 185, 84, 0.45);
+      border-color: rgba(155, 34, 71, 0.45);
       background: var(--accent-soft);
     }
 
@@ -235,7 +232,6 @@
       display: none;
     }
 
-    /* Advanced Global Smart Search */
     .global-search-wrap {
       position: relative;
       margin-bottom: 12px;
@@ -249,7 +245,7 @@
 
     .global-search-input {
       width: 100%;
-      padding: 10px 38px 10px 58px;
+      padding: 10px 36px 10px 58px;
       font-size: 0.86rem;
       background: var(--card);
       border: 1px solid var(--border);
@@ -305,7 +301,7 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 10px;
-      max-height: 350px;
+      max-height: 340px;
       overflow-y: auto;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
     }
@@ -451,7 +447,7 @@
       width: 100%;
       height: 100%;
       position: relative;
-      background: radial-gradient(circle at 30% 25%, rgba(29, 185, 84, 0.22), #141414 72%);
+      background: radial-gradient(circle at 30% 25%, rgba(155, 34, 71, 0.22), #141414 72%);
     }
 
     .audio-visual.hidden {
@@ -487,7 +483,7 @@
       height: 68px;
       border-radius: 50%;
       background: var(--accent-soft);
-      border: 1px solid rgba(29, 185, 84, 0.35);
+      border: 1px solid rgba(155, 34, 71, 0.35);
       color: var(--accent);
       display: flex;
       align-items: center;
@@ -500,20 +496,6 @@
       font-size: 0.84rem;
       color: var(--muted);
       max-width: 220px;
-    }
-
-    .viz-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 3;
-      display: none;
-    }
-
-    .viz-canvas.visible {
-      display: block;
     }
 
     .media-overlay-btns {
@@ -711,7 +693,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 8px 20px rgba(29, 185, 84, 0.35);
+      box-shadow: 0 8px 20px rgba(155, 34, 71, 0.35);
       padding: 0;
     }
 
@@ -1143,16 +1125,10 @@
       gap: 8px;
     }
 
-    .viz-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-    }
-
-    .font-grid button, .viz-grid button {
+    .font-grid button {
       border-radius: 12px;
-      padding: 8px 6px;
-      font-size: 0.78rem;
+      padding: 9px 6px;
+      font-size: 0.8rem;
     }
 
     .toggle-row {
@@ -1320,7 +1296,6 @@
       </div>
     </header>
 
-    <!-- Advanced Global Smart Search Bar -->
     <div class="global-search-wrap" id="globalSearchWrap">
       <div class="global-search-input-row">
         <span class="global-search-icon">⌕</span>
@@ -1349,7 +1324,7 @@
           <button type="button" id="pipBtn" class="overlay-btn">PiP</button>
           <button type="button" id="fsBtn" class="overlay-btn">ملء الشاشة</button>
         </div>
-        <video id="videoPlayer" playsinline webkit-playsinline controls crossorigin="anonymous"></video>
+        <video id="videoPlayer" playsinline webkit-playsinline controls></video>
         <audio id="audioPlayer" preload="auto"></audio>
         <audio id="crossfadeAudio" preload="auto"></audio>
         <div id="audioVisual" class="audio-visual">
@@ -1359,7 +1334,6 @@
             <div class="placeholder-text" id="placeholderText">اختر ملفات صوت أو فيديو من جهازك للبدء</div>
           </div>
         </div>
-        <canvas id="vizCanvas" class="viz-canvas"></canvas>
       </div>
 
       <div class="now-header-row">
@@ -1437,6 +1411,7 @@
           </select>
         </div>
 
+        <div class="control-group" id="abGroup"><span class="control-label">تكرار مقطع</span><div style="display:flex;gap:6px"><button id="abA">A</button><button id="abB">B</button><button id="abX">إلغاء</button></div></div>
         <div class="control-group" id="sleepGroup">
           <span class="control-label" id="sleepLabel">مؤقت النوم</span>
           <select id="sleepSelect" aria-label="Sleep Timer">
@@ -1478,7 +1453,6 @@
     </section>
   </div>
 
-  <!-- Settings Modal -->
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal-sheet">
       <div class="modal-header">
@@ -1495,7 +1469,6 @@
         </div>
       </div>
 
-      <!-- Crossfade Settings -->
       <div class="setting-section">
         <div class="setting-title" id="crossfadeSectionTitle">الانتقال المتداخل (Crossfade)</div>
         <div class="crossfade-slider-box">
@@ -1504,30 +1477,10 @@
             <span id="crossfadeValueLabel" style="color:var(--accent); direction:ltr;">0s (Off)</span>
           </div>
           <input type="range" id="crossfadeRange" min="0" max="12" step="1" value="0" style="width:100%;" />
-          <div class="setting-desc" id="crossfadeHint">يمزج صوت نهاية الأغنية الحالية مع بداية الأغنية التالية تدريجياً في المقدمة (يتوقف تلقائياً في الخلفية لحماية استمرارية الصوت).</div>
+          <div class="setting-desc" id="crossfadeHint">يمزج صوت نهاية الأغنية الحالية مع بداية الأغنية التالية تدريجياً في المقدمة، ويتوقف تلقائياً في الخلفية لحماية استمرارية التشغيل.</div>
         </div>
       </div>
 
-      <!-- Interactive Frequency Visualizer Settings -->
-      <div class="setting-section">
-        <div class="setting-title" id="vizSectionTitle">الإيكولايزر البصري التفاعلي</div>
-        <div class="setting-desc" style="margin-bottom:6px;" id="vizModeLabel">النمط البصري</div>
-        <div class="viz-grid" style="margin-bottom:10px;">
-          <button type="button" data-viz-mode="bars" id="vizModeBars">أعمدة</button>
-          <button type="button" data-viz-mode="wave" id="vizModeWave">موجة</button>
-          <button type="button" data-viz-mode="circle" id="vizModeCircle">حلقة</button>
-          <button type="button" data-viz-mode="off" id="vizModeOff">إيقاف</button>
-        </div>
-        <div class="setting-desc" style="margin-bottom:6px;" id="vizColorLabel">نظام الألوان</div>
-        <div class="viz-grid">
-          <button type="button" data-viz-color="theme" id="vizColorTheme">لون الثيم</button>
-          <button type="button" data-viz-color="neon" id="vizColorNeon">نيون</button>
-          <button type="button" data-viz-color="rainbow" id="vizColorRainbow">طيف ملون</button>
-          <button type="button" data-viz-color="white" id="vizColorWhite">أبيض</button>
-        </div>
-      </div>
-
-      <!-- Backup & Auto-Save Section -->
       <div class="setting-section">
         <div class="setting-title" id="backupSectionTitle">النسخ الاحتياطي والحفظ التلقائي</div>
         <div class="toggle-row">
@@ -1568,10 +1521,10 @@
         <div class="setting-title" id="themeSectionTitle">الثيم (المظهر اللوني)</div>
         <div class="theme-grid">
           <button type="button" class="theme-btn" data-theme-choice="spotify">
-            <span class="swatch" style="background:#1db954;"></span> <span id="themeSpotifyLabel">سبوتيفاي أخضر</span>
+            <span class="swatch" style="background:#9b2247;"></span> <span id="themeSpotifyLabel">RajAudio خمري</span>
           </button>
           <button type="button" class="theme-btn" data-theme-choice="oled">
-            <span class="swatch" style="background:#1ed760;"></span> <span id="themeOledLabel">أسود OLED</span>
+            <span class="swatch" style="background:#c0305e;"></span> <span id="themeOledLabel">أسود OLED</span>
           </button>
           <button type="button" class="theme-btn" data-theme-choice="sunset">
             <span class="swatch" style="background:#ff5a5f;"></span> <span id="themeSunsetLabel">وردي غروب</span>
@@ -1602,7 +1555,6 @@
     </div>
   </div>
 
-  <!-- Move / Copy Modal -->
   <div class="modal-backdrop" id="moveTrackModal">
     <div class="modal-sheet">
       <div class="modal-header">
@@ -1614,7 +1566,6 @@
     </div>
   </div>
 
-  <!-- Track Info Modal -->
   <div class="modal-backdrop" id="trackInfoModal">
     <div class="modal-sheet">
       <div class="modal-header">
@@ -1708,18 +1659,7 @@
         crossfadeDesc: 'مدة التداخل بين الأغنية والتالية',
         crossfadeOff: '0 ثانية (إيقاف)',
         crossfadeSec: (s) => `${s} ثوانٍ`,
-        crossfadeHint: 'يمزج صوت نهاية الأغنية الحالية مع بداية الأغنية التالية في المقدمة ويتوقف تلقائياً في الخلفية.',
-        vizSection: 'الإيكولايزر البصري التفاعلي',
-        vizModeLabel: 'النمط البصري',
-        vizModeBars: 'أعمدة',
-        vizModeWave: 'موجة',
-        vizModeCircle: 'حلقة',
-        vizModeOff: 'إيقاف',
-        vizColorLabel: 'نظام الألوان',
-        vizColorTheme: 'لون الثيم',
-        vizColorNeon: 'نيون',
-        vizColorRainbow: 'طيف ملون',
-        vizColorWhite: 'أبيض',
+        crossfadeHint: 'يمزج صوت نهاية الأغنية الحالية مع بداية الأغنية التالية تدريجياً في المقدمة، ويتوقف تلقائياً في الخلفية لحماية استمرارية التشغيل.',
         backupSection: 'النسخ الاحتياطي والحفظ التلقائي',
         autoBackupTitle: 'حفظ نسخة احتياطية تلقائياً',
         autoBackupDesc: 'يحفظ تلقائياً الإعدادات والقوائم وصورها والمفضلة عند كل تعديل',
@@ -1736,7 +1676,7 @@
         persistTitle: 'حفظ القوائم والملفات في المتصفح',
         persistDesc: 'مُفعّل تلقائياً لحفظ قوائمك وصورك ومفضلتك عند تحديث التطبيق',
         themeSection: 'الثيم (المظهر اللوني)',
-        themeSpotify: 'سبوتيفاي أخضر',
+        themeSpotify: 'RajAudio خمري',
         themeOled: 'أسود OLED',
         themeSunset: 'وردي غروب',
         themeLight: 'نهاري فاتح',
@@ -1839,17 +1779,6 @@
         crossfadeOff: '0s (Off)',
         crossfadeSec: (s) => `${s}s`,
         crossfadeHint: 'Fades between audio tracks in foreground and pauses automatically in background for uninterrupted playback.',
-        vizSection: 'Interactive Frequency Visualizer',
-        vizModeLabel: 'Visualizer Style',
-        vizModeBars: 'Bars',
-        vizModeWave: 'Wave',
-        vizModeCircle: 'Circle',
-        vizModeOff: 'Off',
-        vizColorLabel: 'Color Palette',
-        vizColorTheme: 'Theme',
-        vizColorNeon: 'Neon',
-        vizColorRainbow: 'Rainbow',
-        vizColorWhite: 'White',
         backupSection: 'Backup & Auto-Save',
         autoBackupTitle: 'Auto-save backup snapshot',
         autoBackupDesc: 'Automatically saves settings, playlists, custom covers, and favorites on every change',
@@ -1866,7 +1795,7 @@
         persistTitle: 'Save playlists & files in browser',
         persistDesc: 'Enabled by default to keep playlists, covers, and liked songs across updates',
         themeSection: 'Theme',
-        themeSpotify: 'Spotify Green',
+        themeSpotify: 'RajAudio Burgundy',
         themeOled: 'OLED Black',
         themeSunset: 'Sunset Rose',
         themeLight: 'Daylight',
@@ -1969,17 +1898,6 @@
         crossfadeOff: '0s (Désactivé)',
         crossfadeSec: (s) => `${s}s`,
         crossfadeHint: 'Enchaîne les pistes audio au premier plan et s’arrête en arrière-plan pour préserver la lecture.',
-        vizSection: 'Égaliseur Visuel Interactif',
-        vizModeLabel: 'Style visuel',
-        vizModeBars: 'Barres',
-        vizModeWave: 'Onde',
-        vizModeCircle: 'Cercle',
-        vizModeOff: 'Arrêt',
-        vizColorLabel: 'Palette de couleurs',
-        vizColorTheme: 'Thème',
-        vizColorNeon: 'Néon',
-        vizColorRainbow: 'Arc-en-ciel',
-        vizColorWhite: 'Blanc',
         backupSection: 'Sauvegarde & Enregistrement Auto',
         autoBackupTitle: 'Sauvegarde automatique',
         autoBackupDesc: 'Sauvegarde automatiquement paramètres, listes, images et favoris',
@@ -1996,7 +1914,7 @@
         persistTitle: 'Enregistrer les listes dans le navigateur',
         persistDesc: 'Activé par défaut pour conserver vos listes, images et favoris lors des mises à jour',
         themeSection: 'Thème',
-        themeSpotify: 'Vert Spotify',
+        themeSpotify: 'RajAudio Bordeaux',
         themeOled: 'Noir OLED',
         themeSunset: 'Rose Crépuscule',
         themeLight: 'Clair',
@@ -2050,7 +1968,6 @@
     const artPreview = document.getElementById('artPreview');
     const artFallback = document.getElementById('artFallback');
     const placeholderText = document.getElementById('placeholderText');
-    const vizCanvas = document.getElementById('vizCanvas');
     const mediaOverlayBtns = document.getElementById('mediaOverlayBtns');
     const pipBtn = document.getElementById('pipBtn');
     const pipSecondaryBtn = document.getElementById('pipSecondaryBtn');
@@ -2135,16 +2052,9 @@
     let bgAdvancementWatchdog = null;
     let lastPosStateUpdate = 0;
 
-    // Crossfade State
     let isCrossfading = false;
     let crossfadeTimer = null;
     let crossfadeTargetUid = null;
-
-    // Web Audio Visualizer State (foreground-only isolated)
-    let audioCtx = null;
-    let analyserNode = null;
-    let mediaSourceConnected = false;
-    let vizRafId = null;
 
     let settings = {
       lang: 'ar',
@@ -2153,9 +2063,7 @@
       theme: 'spotify',
       font: 'system',
       listFontSize: '0.94rem',
-      crossfadeSec: 0,
-      vizMode: 'bars',
-      vizColor: 'theme'
+      crossfadeSec: 0
     };
 
     function t() {
@@ -2173,7 +2081,7 @@
     function normalizeSearchText(str) {
       return String(str || '')
         .toLowerCase()
-        .replace(/[ً-ٰٟ]/g, '')
+        .replace(/[\u064B-\u065F\u0670]/g, '')
         .replace(/[إأآا]/g, 'ا')
         .replace(/ى/g, 'ي')
         .replace(/ة/g, 'ه')
@@ -2193,7 +2101,7 @@
 
       const escapedTokens = tokens
         .filter(tok => tok.length >= 2)
-        .map(tok => tok.replace(/[.*+?^${}()|[\]\]/g, '\$&'));
+        .map(tok => tok.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
       if (!escapedTokens.length) return escapeHtml(raw);
 
       const re = new RegExp(`(${escapedTokens.join('|')})`, 'gi');
@@ -2231,18 +2139,19 @@
         }
       } catch (e) {}
       if (!I18N[settings.lang]) settings.lang = 'ar';
-      applySettingsUI();
     }
 
     function saveSettings() {
-      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+      try {
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+      } catch (e) {}
       triggerAutoBackupIfEnabled();
       applySettingsUI();
     }
 
     function buildBackupPayload() {
       return {
-        version: 'v12',
+        version: 'v14',
         exportedAt: new Date().toISOString(),
         settings: { ...settings },
         activePlaylistId,
@@ -2305,7 +2214,7 @@
       }
       if (data.settings && typeof data.settings === 'object') {
         settings = { ...settings, ...data.settings };
-        localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+        try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (e) {}
       }
       playlists = data.playlists.map(p => ({
         id: p.id || genId('pl'),
@@ -2383,10 +2292,12 @@
 
     function savePlaylistsMeta() {
       ensureLikedPlaylistExists();
-      localStorage.setItem(META_PL_KEY, JSON.stringify({
-        playlists,
-        activePlaylistId
-      }));
+      try {
+        localStorage.setItem(META_PL_KEY, JSON.stringify({
+          playlists,
+          activePlaylistId
+        }));
+      } catch (e) {}
       triggerAutoBackupIfEnabled();
     }
 
@@ -2412,7 +2323,9 @@
         { id: LIKED_PL_ID, name: t().likedPlaylistName, isDefaultName: false, isLikedPlaylist: true, coverDataUrl: null }
       ];
       activePlaylistId = 'default';
-      localStorage.setItem(META_PL_KEY, JSON.stringify({ playlists, activePlaylistId }));
+      try {
+        localStorage.setItem(META_PL_KEY, JSON.stringify({ playlists, activePlaylistId }));
+      } catch (e) {}
     }
 
     // ID3v2 & MP4 Parser
@@ -2437,7 +2350,7 @@
       } catch (e) {
         text = '';
       }
-      return text.replace(/ /g, '').trim();
+      return text.replace(/\0/g, '').trim();
     }
 
     function parseAPICFrame(bytes) {
@@ -2492,7 +2405,7 @@
         const frameId = String.fromCharCode(
           view.getUint8(offset), view.getUint8(offset + 1), view.getUint8(offset + 2), view.getUint8(offset + 3)
         );
-        if (frameId === '    ') break;
+        if (frameId === '\0\0\0\0') break;
         const frameSize = major === 4
           ? readSynchsafeInt(view.getUint8(offset + 4), view.getUint8(offset + 5), view.getUint8(offset + 6), view.getUint8(offset + 7))
           : readUint32BE(view, offset + 4);
@@ -2560,12 +2473,12 @@
             const mime = (dataType === 14 || isPng) ? 'image/png' : 'image/jpeg';
             meta.coverUrl = URL.createObjectURL(new Blob([payload], { type: mime }));
           } else {
-            const val = new TextDecoder('utf-8', { fatal: false }).decode(payload).replace(/ /g, '').trim();
-            if (tag === '©nam' && !meta.title) meta.title = val;
-            else if (tag === '©ART' && !meta.artist) meta.artist = val;
-            else if (tag === '©alb' && !meta.album) meta.album = val;
-            else if (tag === '©day' && !meta.year) meta.year = val.slice(0, 4);
-            else if (tag === '©gen' && !meta.genre) meta.genre = val;
+            const val = new TextDecoder('utf-8', { fatal: false }).decode(payload).replace(/\0/g, '').trim();
+            if (tag === '\xa9nam' && !meta.title) meta.title = val;
+            else if (tag === '\xa9ART' && !meta.artist) meta.artist = val;
+            else if (tag === '\xa9alb' && !meta.album) meta.album = val;
+            else if (tag === '\xa9day' && !meta.year) meta.year = val.slice(0, 4);
+            else if (tag === '\xa9gen' && !meta.genre) meta.genre = val;
           }
         }
         p += size;
@@ -2607,7 +2520,6 @@
       return track.meta;
     }
 
-    // Advanced Global Smart Search
     function renderRecentSearchesChips() {
       recentSearchesRow.innerHTML = '';
       if (!recentSearches.length) return;
@@ -2731,201 +2643,6 @@
       globalResultsPanel.classList.add('open');
     }
 
-    // Foreground-Only Isolated Web Audio Visualizer
-    function ensureAudioAnalyser() {
-      if (document.hidden || settings.vizMode === 'off' || !audioPlayer) return;
-      if (mediaSourceConnected) return;
-      try {
-        const AudioContextCls = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextCls) return;
-        if (!audioCtx) audioCtx = new AudioContextCls();
-        analyserNode = audioCtx.createAnalyser();
-        analyserNode.fftSize = 128;
-        analyserNode.smoothingTimeConstant = 0.82;
-        const srcNode = audioCtx.createMediaElementSource(audioPlayer);
-        srcNode.connect(analyserNode);
-        analyserNode.connect(audioCtx.destination);
-        mediaSourceConnected = true;
-      } catch (e) {
-        console.warn('Visualizer AudioContext fallback:', e);
-      }
-    }
-
-    function suspendVisualizerForBackground() {
-      stopVisualizerLoop();
-      vizCanvas.classList.remove('visible');
-      if (audioCtx && audioCtx.state === 'running') {
-        audioCtx.suspend().catch(() => {});
-      }
-    }
-
-    function resumeVisualizerIfForeground() {
-      if (document.hidden || settings.vizMode === 'off' || activeMedia === videoPlayer || !playingTrackUid) return;
-      if (!activeMedia || activeMedia.paused) return;
-      ensureAudioAnalyser();
-      if (audioCtx && audioCtx.state === 'suspended') {
-        audioCtx.resume().catch(() => {});
-      }
-      startVisualizerLoop();
-    }
-
-    function getAccentColorHex() {
-      const style = getComputedStyle(document.documentElement);
-      return (style.getPropertyValue('--accent') || '#1db954').trim();
-    }
-
-    function stopVisualizerLoop() {
-      if (vizRafId) {
-        cancelAnimationFrame(vizRafId);
-        vizRafId = null;
-      }
-      const ctx = vizCanvas.getContext('2d');
-      ctx.clearRect(0, 0, vizCanvas.width, vizCanvas.height);
-    }
-
-    function startVisualizerLoop() {
-      if (document.hidden || settings.vizMode === 'off' || activeMedia === videoPlayer) {
-        vizCanvas.classList.remove('visible');
-        stopVisualizerLoop();
-        return;
-      }
-
-      vizCanvas.classList.add('visible');
-      if (vizRafId) return;
-
-      const ctx = vizCanvas.getContext('2d');
-      const bufferLength = analyserNode ? analyserNode.frequencyBinCount : 48;
-      const freqData = new Uint8Array(bufferLength);
-      const timeData = new Uint8Array(bufferLength);
-
-      const renderFrame = () => {
-        if (document.hidden || settings.vizMode === 'off' || activeMedia === videoPlayer) {
-          vizCanvas.classList.remove('visible');
-          vizRafId = null;
-          return;
-        }
-
-        const rect = vizCanvas.getBoundingClientRect();
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const w = Math.max(100, Math.round(rect.width * dpr));
-        const h = Math.max(100, Math.round(rect.height * dpr));
-        if (vizCanvas.width !== w || vizCanvas.height !== h) {
-          vizCanvas.width = w;
-          vizCanvas.height = h;
-        }
-
-        ctx.clearRect(0, 0, w, h);
-
-        const isPlaying = activeMedia && !activeMedia.paused;
-        if (analyserNode && isPlaying) {
-          analyserNode.getByteFrequencyData(freqData);
-          analyserNode.getByteTimeDomainData(timeData);
-        } else {
-          for (let i = 0; i < bufferLength; i++) {
-            freqData[i] = Math.max(0, freqData[i] - 8);
-            timeData[i] = 128;
-          }
-        }
-
-        const accentHex = getAccentColorHex();
-
-        if (settings.vizMode === 'bars') {
-          const barsCount = 36;
-          const gap = 4 * dpr;
-          const totalGap = gap * (barsCount - 1);
-          const barW = Math.max(2 * dpr, (w - 24 * dpr - totalGap) / barsCount);
-          const startX = 12 * dpr;
-          const maxBarH = h * 0.34;
-
-          for (let i = 0; i < barsCount; i++) {
-            const binIdx = Math.min(bufferLength - 1, Math.floor((i / barsCount) * (bufferLength * 0.78)));
-            const val = freqData[binIdx] / 255;
-            const barH = Math.max(3 * dpr, val * maxBarH);
-            const x = startX + i * (barW + gap);
-            const y = h - barH - 8 * dpr;
-
-            if (settings.vizColor === 'rainbow') {
-              ctx.fillStyle = `hsla(${Math.round((i / barsCount) * 320)}, 90%, 60%, 0.88)`;
-            } else if (settings.vizColor === 'neon') {
-              ctx.fillStyle = i % 2 === 0 ? 'rgba(0, 255, 198, 0.88)' : 'rgba(56, 189, 248, 0.88)';
-            } else if (settings.vizColor === 'white') {
-              ctx.fillStyle = 'rgba(255, 255, 255, 0.86)';
-            } else {
-              ctx.fillStyle = accentHex;
-              ctx.globalAlpha = 0.88;
-            }
-
-            ctx.beginPath();
-            ctx.roundRect(x, y, barW, barH, barW / 2);
-            ctx.fill();
-            ctx.globalAlpha = 1;
-          }
-        } else if (settings.vizMode === 'wave') {
-          ctx.lineWidth = 3 * dpr;
-          if (settings.vizColor === 'rainbow') {
-            const grad = ctx.createLinearGradient(0, 0, w, 0);
-            grad.addColorStop(0, '#ff5a5f');
-            grad.addColorStop(0.5, '#1ed760');
-            grad.addColorStop(1, '#38bdf8');
-            ctx.strokeStyle = grad;
-          } else if (settings.vizColor === 'neon') {
-            ctx.strokeStyle = '#00ffc6';
-          } else if (settings.vizColor === 'white') {
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
-          } else {
-            ctx.strokeStyle = accentHex;
-          }
-
-          ctx.beginPath();
-          const sliceW = w / bufferLength;
-          let x = 0;
-          const baseLine = h * 0.82;
-          for (let i = 0; i < bufferLength; i++) {
-            const v = (timeData[i] - 128) / 128;
-            const y = baseLine + v * (h * 0.16);
-            if (i === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
-            x += sliceW;
-          }
-          ctx.stroke();
-        } else if (settings.vizMode === 'circle') {
-          const cx = w / 2;
-          const cy = h / 2;
-          const baseRadius = Math.min(w, h) * 0.25;
-          const rays = 48;
-
-          for (let i = 0; i < rays; i++) {
-            const binIdx = Math.min(bufferLength - 1, Math.floor((i / rays) * (bufferLength * 0.75)));
-            const amp = (freqData[binIdx] / 255) * (Math.min(w, h) * 0.14);
-            const angle = (i / rays) * Math.PI * 2 - Math.PI / 2;
-            const x1 = cx + Math.cos(angle) * baseRadius;
-            const y1 = cy + Math.sin(angle) * baseRadius;
-            const x2 = cx + Math.cos(angle) * (baseRadius + amp + 3 * dpr);
-            const y2 = cy + Math.sin(angle) * (baseRadius + amp + 3 * dpr);
-
-            if (settings.vizColor === 'rainbow') {
-              ctx.strokeStyle = `hsla(${Math.round((i / rays) * 360)}, 90%, 60%, 0.9)`;
-            } else if (settings.vizColor === 'neon') {
-              ctx.strokeStyle = 'rgba(0, 255, 198, 0.9)';
-            } else if (settings.vizColor === 'white') {
-              ctx.strokeStyle = 'rgba(255, 255, 255, 0.88)';
-            } else {
-              ctx.strokeStyle = accentHex;
-            }
-            ctx.lineWidth = 2.5 * dpr;
-            ctx.beginPath();
-            ctx.moveTo(x1, y1);
-            ctx.lineTo(x2, y2);
-            ctx.stroke();
-          }
-        }
-
-        vizRafId = requestAnimationFrame(renderFrame);
-      };
-
-      vizRafId = requestAnimationFrame(renderFrame);
-    }
-
     function applyLanguageTexts() {
       const L = t();
       document.documentElement.lang = settings.lang;
@@ -2980,18 +2697,6 @@
       document.getElementById('crossfadeDescLabel').textContent = L.crossfadeDesc;
       document.getElementById('crossfadeHint').textContent = L.crossfadeHint;
       crossfadeValueLabel.textContent = settings.crossfadeSec > 0 ? L.crossfadeSec(settings.crossfadeSec) : L.crossfadeOff;
-
-      document.getElementById('vizSectionTitle').textContent = L.vizSection;
-      document.getElementById('vizModeLabel').textContent = L.vizModeLabel;
-      document.getElementById('vizModeBars').textContent = L.vizModeBars;
-      document.getElementById('vizModeWave').textContent = L.vizModeWave;
-      document.getElementById('vizModeCircle').textContent = L.vizModeCircle;
-      document.getElementById('vizModeOff').textContent = L.vizModeOff;
-      document.getElementById('vizColorLabel').textContent = L.vizColorLabel;
-      document.getElementById('vizColorTheme').textContent = L.vizColorTheme;
-      document.getElementById('vizColorNeon').textContent = L.vizColorNeon;
-      document.getElementById('vizColorRainbow').textContent = L.vizColorRainbow;
-      document.getElementById('vizColorWhite').textContent = L.vizColorWhite;
 
       document.getElementById('backupSectionTitle').textContent = L.backupSection;
       document.getElementById('autoBackupTitle').textContent = L.autoBackupTitle;
@@ -3058,13 +2763,13 @@
       crossfadeRange.value = String(settings.crossfadeSec || 0);
 
       const themeColors = {
-        spotify: '#121212',
+        spotify: '#130a0e',
         oled: '#000000',
         sunset: '#140f13',
         light: '#f5f5f7'
       };
       const metaTheme = document.getElementById('metaThemeColor');
-      if (metaTheme) metaTheme.setAttribute('content', themeColors[settings.theme] || '#121212');
+      if (metaTheme) metaTheme.setAttribute('content', themeColors[settings.theme] || '#130a0e');
 
       storageModeBadge.textContent = settings.persistStorage ? L.modePersist : L.modeDirect;
 
@@ -3080,109 +2785,123 @@
       document.querySelectorAll('[data-size-choice]').forEach(btn => {
         btn.classList.toggle('active-mode', btn.dataset.sizeChoice === settings.listFontSize);
       });
-      document.querySelectorAll('[data-viz-mode]').forEach(btn => {
-        btn.classList.toggle('active-mode', btn.dataset.vizMode === settings.vizMode);
-      });
-      document.querySelectorAll('[data-viz-color]').forEach(btn => {
-        btn.classList.toggle('active-mode', btn.dataset.vizColor === settings.vizColor);
-      });
       document.querySelectorAll('[data-gfilter]').forEach(btn => {
         btn.classList.toggle('active-mode', btn.dataset.gfilter === globalFilterType);
       });
-
-      if (settings.vizMode === 'off' || document.hidden) {
-        vizCanvas.classList.remove('visible');
-        stopVisualizerLoop();
-      } else if (activeMedia && !activeMedia.paused && activeMedia !== videoPlayer) {
-        startVisualizerLoop();
-      }
 
       applyLanguageTexts();
       renderAllPlaylistsUI();
     }
 
-    // IndexedDB
     function openDB() {
       return new Promise((resolve, reject) => {
-        const req = indexedDB.open(DB_NAME, 1);
-        req.onupgradeneeded = (e) => {
-          const database = e.target.result;
-          if (!database.objectStoreNames.contains(STORE_TRACKS)) {
-            database.createObjectStore(STORE_TRACKS, { keyPath: 'dbId', autoIncrement: true });
-          }
-        };
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
+        try {
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = (e) => {
+            const database = e.target.result;
+            if (!database.objectStoreNames.contains(STORE_TRACKS)) {
+              database.createObjectStore(STORE_TRACKS, { keyPath: 'dbId', autoIncrement: true });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        } catch (err) {
+          reject(err);
+        }
       });
     }
 
     function getAllTracksFromDB() {
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_TRACKS, 'readonly');
-        const store = tx.objectStore(STORE_TRACKS);
-        const req = store.getAll();
-        req.onsuccess = () => resolve(req.result || []);
-        req.onerror = () => reject(req.error);
+      return new Promise((resolve) => {
+        if (!db) return resolve([]);
+        try {
+          const tx = db.transaction(STORE_TRACKS, 'readonly');
+          const store = tx.objectStore(STORE_TRACKS);
+          const req = store.getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => resolve([]);
+        } catch (err) {
+          resolve([]);
+        }
       });
     }
 
     function addTrackToDB(track) {
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_TRACKS, 'readwrite');
-        const store = tx.objectStore(STORE_TRACKS);
-        const payload = {
-          uid: track.uid,
-          playlistId: track.playlistId,
-          name: track.name,
-          type: track.type,
-          size: track.size,
-          kind: track.kind,
-          blob: track.blob
-        };
-        const req = store.add(payload);
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
+      return new Promise((resolve) => {
+        if (!db) return resolve(null);
+        try {
+          const tx = db.transaction(STORE_TRACKS, 'readwrite');
+          const store = tx.objectStore(STORE_TRACKS);
+          const payload = {
+            uid: track.uid,
+            playlistId: track.playlistId,
+            name: track.name,
+            type: track.type,
+            size: track.size,
+            kind: track.kind,
+            blob: track.blob
+          };
+          const req = store.add(payload);
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        } catch (err) {
+          resolve(null);
+        }
       });
     }
 
     function updateTrackPlaylistInDB(track) {
-      return new Promise((resolve, reject) => {
-        if (!track.savedInDB || track.dbId == null) return resolve();
-        const tx = db.transaction(STORE_TRACKS, 'readwrite');
-        const store = tx.objectStore(STORE_TRACKS);
-        const payload = {
-          dbId: track.dbId,
-          uid: track.uid,
-          playlistId: track.playlistId,
-          name: track.name,
-          type: track.type,
-          size: track.size,
-          kind: track.kind,
-          blob: track.blob
-        };
-        const req = store.put(payload);
-        req.onsuccess = () => resolve();
-        req.onerror = () => reject(req.error);
+      return new Promise((resolve) => {
+        if (!db || !track.savedInDB || track.dbId == null) return resolve();
+        try {
+          const tx = db.transaction(STORE_TRACKS, 'readwrite');
+          const store = tx.objectStore(STORE_TRACKS);
+          const payload = {
+            dbId: track.dbId,
+            uid: track.uid,
+            playlistId: track.playlistId,
+            name: track.name,
+            type: track.type,
+            size: track.size,
+            kind: track.kind,
+            blob: track.blob
+          };
+          const req = store.put(payload);
+          req.onsuccess = () => resolve();
+          req.onerror = () => resolve();
+        } catch (err) {
+          resolve();
+        }
       });
     }
 
     function deleteTrackFromDB(dbId) {
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_TRACKS, 'readwrite');
-        const store = tx.objectStore(STORE_TRACKS);
-        const req = store.delete(dbId);
-        req.onsuccess = () => resolve();
-        req.onerror = () => reject(req.error);
+      return new Promise((resolve) => {
+        if (!db) return resolve();
+        try {
+          const tx = db.transaction(STORE_TRACKS, 'readwrite');
+          const store = tx.objectStore(STORE_TRACKS);
+          const req = store.delete(dbId);
+          req.onsuccess = () => resolve();
+          req.onerror = () => resolve();
+        } catch (err) {
+          resolve();
+        }
       });
     }
 
     function clearTracksInDB() {
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_TRACKS, 'readwrite');
-        const store = tx.objectStore(STORE_TRACKS);
-        const req = store.clear();
-        req.onsuccess = () => resolve();
-        req.onerror = () => reject(req.error);
+      return new Promise((resolve) => {
+        if (!db) return resolve();
+        try {
+          const tx = db.transaction(STORE_TRACKS, 'readwrite');
+          const store = tx.objectStore(STORE_TRACKS);
+          const req = store.clear();
+          req.onsuccess = () => resolve();
+          req.onerror = () => resolve();
+        } catch (err) {
+          resolve();
+        }
       });
     }
 
@@ -3250,7 +2969,7 @@
         };
         if (settings.persistStorage && db) {
           likedClone.dbId = await addTrackToDB(likedClone);
-          likedClone.savedInDB = true;
+          likedClone.savedInDB = likedClone.dbId != null;
         }
         allTracks.push(likedClone);
       }
@@ -3330,8 +3049,8 @@
         grad.addColorStop(0, '#9f1239');
         grad.addColorStop(1, '#140f13');
       } else {
-        grad.addColorStop(0, '#1db954');
-        grad.addColorStop(1, '#121212');
+        grad.addColorStop(0, '#9b2247');
+        grad.addColorStop(1, '#130a0e');
       }
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
@@ -3454,9 +3173,7 @@
           if (document.pictureInPictureElement) await document.exitPictureInPicture();
           else await videoPlayer.requestPictureInPicture();
         }
-      } catch (err) {
-        console.warn('PiP error:', err);
-      }
+      } catch (err) {}
     }
 
     async function toggleFullScreen() {
@@ -3477,9 +3194,7 @@
         } else if (mediaBox.requestFullscreen) {
           await mediaBox.requestFullscreen();
         }
-      } catch (err) {
-        console.warn('Fullscreen error:', err);
-      }
+      } catch (err) {}
     }
 
     function applyPlaybackRate() {
@@ -3687,7 +3402,7 @@
           };
           if (settings.persistStorage && db) {
             cloned.dbId = await addTrackToDB(cloned);
-            cloned.savedInDB = true;
+            cloned.savedInDB = cloned.dbId != null;
           }
           allTracks.push(cloned);
           triggerAutoBackupIfEnabled();
@@ -3887,7 +3602,6 @@
       }
     }
 
-    // Crossfade Logic (foreground only)
     function getNextTrackCandidate(automatic = true) {
       const targetPlId = playingPlaylistId || activePlaylistId;
       const list = getTracksForPlaylist(targetPlId);
@@ -3996,7 +3710,6 @@
     function resetPlayerUI() {
       const L = t();
       stopCurrentMedia();
-      stopVisualizerLoop();
       if (previousUrl) {
         try { URL.revokeObjectURL(previousUrl); } catch (e) {}
         previousUrl = null;
@@ -4012,7 +3725,6 @@
       mediaBox.classList.remove('video-mode');
       videoPlayer.classList.remove('visible');
       mediaOverlayBtns.classList.remove('visible');
-      vizCanvas.classList.remove('visible');
       audioVisual.classList.remove('hidden');
       artPreview.classList.remove('visible');
       artPreview.removeAttribute('src');
@@ -4028,12 +3740,6 @@
     async function forcePlayElement(el) {
       if (!el) return false;
       try {
-        if (!document.hidden && el === audioPlayer && settings.vizMode !== 'off') {
-          ensureAudioAnalyser();
-          if (audioCtx && audioCtx.state === 'suspended') {
-            audioCtx.resume().catch(() => {});
-          }
-        }
         applyPlaybackRate();
         const playPromise = el.play();
         if (playPromise && typeof playPromise.then === 'function') {
@@ -4045,9 +3751,6 @@
         }
         syncMediaSessionPosition(true);
         syncPlayButton();
-        if (!document.hidden && el === audioPlayer && settings.vizMode !== 'off') {
-          startVisualizerLoop();
-        }
         return !el.paused;
       } catch (err) {
         await new Promise((r) => setTimeout(r, 120));
@@ -4092,8 +3795,6 @@
         videoPlayer.classList.add('visible');
         audioVisual.classList.add('hidden');
         mediaOverlayBtns.classList.add('visible');
-        vizCanvas.classList.remove('visible');
-        stopVisualizerLoop();
         audioPlayer.removeAttribute('src');
         videoPlayer.src = currentUrl;
         videoPlayer.load();
@@ -4110,9 +3811,6 @@
         artPreview.src = activeCover;
         artPreview.classList.add('visible');
         artFallback.classList.add('hidden');
-        if (!document.hidden && settings.vizMode !== 'off' && autoPlay) {
-          startVisualizerLoop();
-        }
       }
 
       if (startOffsetSec > 0) {
@@ -4265,9 +3963,6 @@
           }
           syncMediaSessionPosition(true);
           syncPlayButton();
-          if (!document.hidden && el === audioPlayer && settings.vizMode !== 'off') {
-            resumeVisualizerIfForeground();
-          }
         }
       });
       el.addEventListener('pause', () => {
@@ -4302,7 +3997,6 @@
           currentTimeEl.textContent = formatTime(el.currentTime);
           syncMediaSessionPosition(false);
 
-          // Foreground-only Crossfade trigger
           const cfSec = Number(settings.crossfadeSec) || 0;
           if (!document.hidden && cfSec > 0 && !isCrossfading && el === audioPlayer && !el.paused && isFinite(el.duration) && el.duration > cfSec + 2) {
             const remaining = el.duration - el.currentTime;
@@ -4341,17 +4035,14 @@
     document.addEventListener('visibilitychange', async () => {
       if (document.hidden) {
         cancelCrossfade();
-        suspendVisualizerForBackground();
       } else {
         if (playingTrackUid && activeMedia && activeMedia.paused) {
           const currentTime = activeMedia.currentTime || 0;
           const duration = activeMedia.duration || 0;
           if (duration > 0 && currentTime >= duration - 0.35) {
             await playNext(true);
-            return;
           }
         }
-        resumeVisualizerIfForeground();
       }
     });
 
@@ -4470,9 +4161,7 @@
           savePlaylistsMeta();
           renderAllPlaylistsUI();
         }
-      } catch (err) {
-        console.warn('Cover upload error:', err);
-      }
+      } catch (err) {}
       plCoverInput.value = '';
     });
 
@@ -4500,7 +4189,7 @@
         await extractTrackMetadata(record);
         if (settings.persistStorage && db) {
           record.dbId = await addTrackToDB(record);
-          record.savedInDB = true;
+          record.savedInDB = record.dbId != null;
         }
         if (!firstNewUid) firstNewUid = record.uid;
         allTracks.push(record);
@@ -4645,7 +4334,7 @@
         for (const item of allTracks) {
           if (!item.savedInDB) {
             item.dbId = await addTrackToDB(item);
-            item.savedInDB = true;
+            item.savedInDB = item.dbId != null;
           }
         }
       }
@@ -4680,28 +4369,9 @@
       });
     });
 
-    document.querySelectorAll('[data-viz-mode]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        settings.vizMode = btn.dataset.vizMode;
-        if (settings.vizMode !== 'off' && !document.hidden && activeMedia === audioPlayer && !audioPlayer.paused) {
-          ensureAudioAnalyser();
-        }
-        saveSettings();
-      });
-    });
-
-    document.querySelectorAll('[data-viz-color]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        settings.vizColor = btn.dataset.vizColor;
-        saveSettings();
-      });
-    });
-
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=12', { scope: './' }).catch((err) => {
-          console.warn('SW registration failed:', err);
-        });
+        navigator.serviceWorker.register('./sw.js?v=15', { scope: './' }).catch(() => {});
       });
     }
 
@@ -4709,8 +4379,15 @@
       loadRecentSearches();
       loadSettings();
       loadPlaylistsMeta();
-      db = await openDB();
-      if (settings.persistStorage) {
+      applySettingsUI();
+
+      try {
+        db = await openDB();
+      } catch (e) {
+        db = null;
+      }
+
+      if (settings.persistStorage && db) {
         const savedTracks = await getAllTracksFromDB();
         allTracks = [];
         for (const item of savedTracks) {
@@ -4725,10 +4402,11 @@
           await extractTrackMetadata(rec);
           allTracks.push(rec);
         }
-      } else {
+      } else if (db) {
         await clearTracksInDB();
         allTracks = [];
       }
+
       applySettingsUI();
       triggerAutoBackupIfEnabled();
       const initialList = getTracksForPlaylist(activePlaylistId);
@@ -4737,5 +4415,20 @@
       }
     })();
   </script>
+<script>
+(function(){let A=null,B=null;const m=()=>activeMedia,a=document.getElementById("abA"),b=document.getElementById("abB"),x=document.getElementById("abX");
+const mark=()=>{a.classList.toggle("active-mode",A!==null);b.classList.toggle("active-mode",B!==null&&A!==null)};
+a.onclick=()=>{A=m().currentTime;B=null;mark()};
+b.onclick=()=>{if(A===null)return;const t=m().currentTime;if(t>A+0.5){B=t;mark()}};
+x.onclick=()=>{A=B=null;mark()};
+[audioPlayer,videoPlayer].forEach(e=>{e.addEventListener("timeupdate",()=>{if(A!==null&&B!==null&&e===m()&&e.currentTime>=B)e.currentTime=A});e.addEventListener("loadstart",()=>{A=B=null;mark()})});})();
+</script>
+<style>
+button,.modal-sheet{transition:background .2s,transform .15s,opacity .2s}
+.modal-backdrop{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.modal-sheet{box-shadow:0 -10px 40px rgba(0,0,0,.5)}
+button.primary{box-shadow:0 4px 16px rgba(155,34,71,.45)}
+.brand-dot{box-shadow:0 0 14px #c0305e}
+</style>
 </body>
 </html>
