@@ -1,8 +1,9 @@
-const CACHE_NAME = 'iphone-media-player-v15-rajaudio';
+const CACHE_NAME = 'iphone-media-player-v16-rajaudio';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
+  './features.js',
   './apple-touch-icon.png',
   './icon-512.png',
   './icon-maskable-512.png'

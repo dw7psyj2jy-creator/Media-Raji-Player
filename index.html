@@ -4417,7 +4417,7 @@
   </script>
 <script>
 (function(){let A=null,B=null;const m=()=>activeMedia,a=document.getElementById("abA"),b=document.getElementById("abB"),x=document.getElementById("abX");
-const mark=()=>{a.classList.toggle("active-mode",A!==null);b.classList.toggle("active-mode",B!==null&&A!==null)};
+window.__ab={get:()=>[A,B],set:(p,q)=>{A=p;B=q;mark()}};const mark=()=>{a.classList.toggle("active-mode",A!==null);b.classList.toggle("active-mode",B!==null&&A!==null)};
 a.onclick=()=>{A=m().currentTime;B=null;mark()};
 b.onclick=()=>{if(A===null)return;const t=m().currentTime;if(t>A+0.5){B=t;mark()}};
 x.onclick=()=>{A=B=null;mark()};
@@ -4430,5 +4430,6 @@ button,.modal-sheet{transition:background .2s,transform .15s,opacity .2s}
 button.primary{box-shadow:0 4px 16px rgba(155,34,71,.45)}
 .brand-dot{box-shadow:0 0 14px #c0305e}
 </style>
+<script src="features.js?v=16"></script>
 </body>
 </html>
