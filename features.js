@@ -124,7 +124,7 @@
   const IC = {
     quickLangBtn: L('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'),
     settingsBtn: L('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/>'),
-    pickBtn: L('<path d="M12 5v14M5 12h14"/>', 'stroke-width="2.6"'),
+    pickBtn: L('<path d="M12 5v14M5 12h14"/>').replace('stroke-width="2"','stroke-width="2.8"'),
     rewind10Btn: N(0, 0), forward10Btn: N(0, 1),
     pipSecondaryBtn: L('<rect x="3" y="5" width="18" height="14" rx="2.5"/><rect x="12" y="11" width="7" height="5" rx="1.2" fill="#000"/>'),
     pipBtn: L('<rect x="3" y="5" width="18" height="14" rx="2.5"/><rect x="12" y="11" width="7" height="5" rx="1.2" fill="#000"/>'),
@@ -146,11 +146,13 @@
     abX: L('<path d="M6 6l12 12M18 6L6 18"/>'),
     rjStageBtn: L('<path d="M3 20h18M5 20V9l7-5 7 5v11"/><path d="M10 20v-5h4v5"/>'),
     rjToolsBtn: L('<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'),
-    rjStatsBtn: L('<path d="M5 20V11M12 20V4M19 20v-6"/>', 'stroke-width="2.8"')
+    rjStatsBtn: L('<path d="M5 20V11M12 20V4M19 20v-6"/>').replace('stroke-width="2"','stroke-width="2.8"')
   };
   const sty = document.createElement('style');
-  sty.textContent = `.ic{font-size:0!important;width:44px;height:44px;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 auto}
+  sty.textContent = `.ic{font-size:0!important;width:44px;height:44px;padding:0!important;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
   .skip-controls .ic{width:auto;flex:1;border-radius:14px}
+  .ic[hidden],.global-search-clear.ic:not(.visible){display:none}
+  .global-search-clear.ic{width:32px;height:32px}
   .ic::before{content:"";width:22px;height:22px;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
   .ic.on-ic::before{filter:drop-shadow(0 0 4px var(--accent))}
   .transport-btn span{display:none!important}
