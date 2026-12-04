@@ -119,6 +119,7 @@
   // ---- icons (CSS masks, so language changes never overwrite them)
   const L = (p, o = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ${o}>${p}</svg>`;
   const F = p => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#000" fill-rule="evenodd">${p}</svg>`;
+  const LT = c => L('<circle cx="12" cy="12" r="9.5"/>').replace('</svg>', `<text x="12" y="16.5" text-anchor="middle" font-size="11" font-weight="800" font-family="-apple-system,Arial" fill="#000" stroke="none">${c}</text></svg>`);
   const N = (a, mir) => L(`<path d="M12 5V2L7 6l5 4V7a6 6 0 11-6 6"/><path d="M4 13a8 8 0 018-8" opacity="0"/>`, mir ? 'transform="scale(-1 1)"' : '').replace('</svg>', `<text x="12" y="17" text-anchor="middle" font-size="7.5" font-weight="800" font-family="-apple-system,Arial" fill="#000" stroke="none">10</text></svg>`);
   const IC = {
     quickLangBtn: L('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'),
@@ -129,6 +130,19 @@
     pipBtn: L('<rect x="3" y="5" width="18" height="14" rx="2.5"/><rect x="12" y="11" width="7" height="5" rx="1.2" fill="#000"/>'),
     fsSecondaryBtn: L('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'),
     fsBtn: L('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'),
+    abA: LT('A'), abB: LT('B'),
+    clearBtn: L('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'),
+    deletePlBtn: L('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'),
+    renamePlBtn: L('<path d="M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4"/>'),
+    plCoverBtn: L('<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>'),
+    exportBackupBtn: L('<path d="M12 4v12M7 11l5 5 5-5M5 20h14"/>'),
+    importBackupBtn: L('<path d="M12 16V4M7 9l5-5 5 5M5 20h14"/>'),
+    restoreAutoBackupBtn: L('<path d="M3 12a9 9 0 109-9 9 9 0 00-7 3.5M3 4v4h4M12 8v4l3 2"/>'),
+    closeSettingsBtn: L('<path d="M6 6l12 12M18 6L6 18"/>'), closeMoveModalBtn: L('<path d="M6 6l12 12M18 6L6 18"/>'),
+    closeInfoModalBtn: L('<path d="M6 6l12 12M18 6L6 18"/>'), closeGlobalResultsBtn: L('<path d="M6 6l12 12M18 6L6 18"/>'),
+    globalSearchClearBtn: L('<path d="M6 6l12 12M18 6L6 18"/>'),
+    trackInfoBtn: L('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>'),
+    rjSX: L('<path d="M6 6l12 12M18 6L6 18"/>'), rjTX: L('<path d="M6 6l12 12M18 6L6 18"/>'), rjLX: L('<path d="M6 6l12 12M18 6L6 18"/>'), rjSTX: L('<path d="M6 6l12 12M18 6L6 18"/>'),
     abX: L('<path d="M6 6l12 12M18 6L6 18"/>'),
     rjStageBtn: L('<path d="M3 20h18M5 20V9l7-5 7 5v11"/><path d="M10 20v-5h4v5"/>'),
     rjToolsBtn: L('<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'),
@@ -147,4 +161,19 @@
   document.head.appendChild(sty);
   const applyIcons = () => Object.keys(IC).forEach(id => { const el = document.getElementById(id); if (el && !el.classList.contains('ic')) { el.classList.add('ic'); el.style.setProperty('--ic', `url("data:image/svg+xml;utf8,${encodeURIComponent(IC[id])}")`); el.setAttribute('aria-label', el.title || id); } });
   applyIcons();
+
+  // captions -> icons
+  const CAP = { speedLabel: L('<path d="M4 17a8 8 0 1116 0M12 17l4-6"/><circle cx="12" cy="17" r="1.2" fill="#000"/>'), sleepLabel: L('<path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/>'), rjAbCap: L('<path d="M4 8h12l-3-3M20 16H8l3 3"/>') };
+  const ab = document.querySelector('#abGroup .control-label'); if (ab) ab.id = 'rjAbCap';
+  Object.keys(CAP).forEach(id => { const el = document.getElementById(id); if (el) { el.classList.add('ic-cap'); el.style.setProperty('--ic', `url("data:image/svg+xml;utf8,${encodeURIComponent(CAP[id])}")`); } });
+  const s2 = document.createElement('style');
+  s2.textContent = `.ic-cap{font-size:0!important;display:inline-flex}.ic-cap::before{content:"";width:22px;height:22px;background:var(--muted);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+  .skip-controls{direction:ltr}#repeatBtn:not(.active-mode){opacity:.5}#repeatBtn.active-mode{filter:drop-shadow(0 0 6px var(--accent))}`;
+  document.head.appendChild(s2);
+  // repeat icon per mode: off (dim) / all (glow) / one (with 1)
+  const rpt = document.getElementById('repeatBtn'), ri = document.getElementById('repeatIcon');
+  const paintRepeat = () => { if (!ri) return; const one = typeof repeatMode !== 'undefined' && repeatMode === 2; ri.innerHTML = '<path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/>' + (one ? '<circle cx="12" cy="12" r="4.6" fill="var(--bg)"/><text x="12" y="15.4" text-anchor="middle" font-size="8.5" font-weight="800" font-family="-apple-system,Arial" fill="currentColor">1</text>' : ''); };
+  if (rpt) { rpt.addEventListener('click', () => setTimeout(paintRepeat, 0)); paintRepeat(); }
+  // re-apply icons to buttons created later
+  let raf = 0; new MutationObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(applyIcons); }).observe(document.body, { childList: true, subtree: true });
 })();

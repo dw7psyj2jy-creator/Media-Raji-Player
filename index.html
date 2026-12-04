@@ -1539,8 +1539,11 @@
         <div class="setting-title" id="fontSectionTitle">نوع الخط</div>
         <div class="font-grid">
           <button type="button" data-font-choice="system" id="fontSystemLabel">خط النظام</button>
-          <button type="button" data-font-choice="cairo" id="fontCairoLabel">خط Cairo</button>
-          <button type="button" data-font-choice="tajawal" id="fontTajawalLabel">خط Tajawal</button>
+          <button type="button" data-font-choice="geeza" style="font-family:"Geeza Pro"">Geeza Pro</button>
+          <button type="button" data-font-choice="damascus" style="font-family:"Damascus"">Damascus</button>
+          <button type="button" data-font-choice="alnile" style="font-family:"Al Nile"">Al Nile</button>
+          <button type="button" data-font-choice="baghdad" style="font-family:"Baghdad"">Baghdad</button>
+          <button type="button" data-font-choice="kufi" style="font-family:"KufiStandardGK"">Kufi</button>
         </div>
       </div>
 
@@ -4429,7 +4432,13 @@ button,.modal-sheet{transition:background .2s,transform .15s,opacity .2s}
 .modal-sheet{box-shadow:0 -10px 40px rgba(0,0,0,.5)}
 button.primary{box-shadow:0 4px 16px rgba(155,34,71,.45)}
 .brand-dot{box-shadow:0 0 14px #c0305e}
+
+    [data-font="geeza"] { --font-family: "Geeza Pro", -apple-system, sans-serif; }
+    [data-font="damascus"] { --font-family: "Damascus", -apple-system, sans-serif; }
+    [data-font="alnile"] { --font-family: "Al Nile", -apple-system, sans-serif; }
+    [data-font="baghdad"] { --font-family: "Baghdad", -apple-system, sans-serif; }
+    [data-font="kufi"] { --font-family: "KufiStandardGK", -apple-system, sans-serif; }
 </style>
-<script src="features.js?v=17"></script>
+<script src="features.js?v=18"></script>
 </body>
 </html>

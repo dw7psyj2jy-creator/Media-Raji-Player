@@ -1,4 +1,4 @@
-const CACHE_NAME = 'iphone-media-player-v17-rajaudio';
+const CACHE_NAME = 'iphone-media-player-v18-rajaudio';
 const ASSETS = [
   './',
   './index.html',
