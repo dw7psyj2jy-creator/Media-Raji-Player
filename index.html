@@ -4441,5 +4441,97 @@ button.primary{box-shadow:0 4px 16px rgba(155,34,71,.45)}
     [data-font="kufi"] { --font-family: "KufiStandardGK", -apple-system, sans-serif; }
 </style>
 <script src="features.js?v=19"></script>
+
+
+/* RajAudio Premium visual refresh — CSS only. Playback/audio logic is intentionally untouched. */
+<style id="rajaudio-premium-skin">
+  :root {
+    --accent: #c51f59;
+    --accent-2: #f0447b;
+    --accent-soft: rgba(197, 31, 89, .17);
+    --border: rgba(224, 75, 125, .24);
+  }
+  [data-theme="spotify"] {
+    --bg: #0c070b; --card: #170d14; --card-2: #24121d;
+    --card-hover: #321827; --accent: #c51f59; --accent-2: #f0447b;
+    --accent-soft: rgba(197,31,89,.17); --border: rgba(224,75,125,.24);
+  }
+  body {
+    background-image: radial-gradient(ellipse at 50% -12%, rgba(197,31,89,.22), transparent 48%),
+      linear-gradient(180deg, rgba(28,9,20,.55), var(--bg) 430px);
+  }
+  .app { max-width: 720px; }
+  header { padding-top: 16px; padding-bottom: 16px; }
+  .brand { gap: 12px; }
+  .brand-dot { width: 13px; height: 13px; background: #f0447b; box-shadow: 0 0 8px #f0447b, 0 0 22px rgba(240,68,123,.55); }
+  h1 { font-size: 1.28rem; letter-spacing: .01em; }
+  .mode-badge { letter-spacing: .015em; }
+  .player-card, .playlist-card {
+    position: relative; overflow: hidden;
+    background: linear-gradient(155deg, rgba(255,255,255,.055), transparent 35%),
+      linear-gradient(180deg, var(--card), rgba(13,7,12,.98));
+    border: 1px solid var(--border); border-radius: 25px;
+    box-shadow: 0 18px 48px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.045);
+  }
+  .player-card { padding: 18px 16px 17px; }
+  .media-box {
+    max-width: 340px; border-radius: 22px;
+    border: 1px solid rgba(240,68,123,.55);
+    box-shadow: 0 15px 38px rgba(0,0,0,.48), 0 0 0 5px rgba(197,31,89,.055), 0 0 28px rgba(197,31,89,.13);
+  }
+  .audio-visual {
+    background: radial-gradient(ellipse at 50% 34%, rgba(197,31,89,.34), transparent 52%),
+      linear-gradient(145deg, #1d0c17, #080609 78%);
+  }
+  /* Static decorative spectrum: no analyser, timers, Web Audio, or playback hooks. */
+  .audio-visual::after {
+    content: ""; position: absolute; inset: auto 0 0; height: 24%; pointer-events: none; opacity: .16;
+    background: repeating-linear-gradient(90deg, transparent 0 5px, #f0447b 5px 7px, transparent 7px 11px);
+    mask-image: linear-gradient(to top, #000, transparent); -webkit-mask-image: linear-gradient(to top, #000, transparent);
+  }
+  .art-preview { position: relative; z-index: 0; }
+  .art-fallback { position: relative; z-index: 1; }
+  .music-note-badge { box-shadow: 0 0 28px rgba(240,68,123,.18); }
+  .track-title { font-size: 1.24rem; letter-spacing: 0; }
+  .track-artist { font-size: .94rem; }
+  .track-meta { opacity: .82; }
+  .now-header-row { padding: 5px 2px 2px; }
+  .heart-btn { width: 42px; height: 42px; font-size: 1.3rem; border-color: var(--border); }
+  .seek-row { gap: 11px; margin: 15px 1px 17px; }
+  input[type="range"] { accent-color: var(--accent-2); }
+  .spotify-transport { padding: 4px 0 7px; gap: 4px; }
+  .transport-btn { min-width: 48px; color: #d7c5ce; }
+  .transport-btn.active-mode { color: var(--accent-2); filter: drop-shadow(0 0 7px rgba(240,68,123,.35)); }
+  .spotify-play-btn {
+    width: 68px; height: 68px; color: #fff;
+    background: linear-gradient(145deg, #f0447b, #a9164b);
+    border: 1px solid rgba(255,255,255,.3);
+    box-shadow: 0 8px 26px rgba(197,31,89,.38), inset 0 1px 0 rgba(255,255,255,.28);
+  }
+  .spotify-play-btn svg { width: 28px; height: 28px; }
+  .skip-controls { gap: 8px; margin: 4px 0 12px; }
+  .skip-controls button, .extra-controls button, .control-group { border-radius: 14px; }
+  .skip-controls button { background: rgba(255,255,255,.035); border-color: var(--border); }
+  .extra-controls { border-top-color: var(--border); gap: 9px; }
+  .control-group { background: rgba(255,255,255,.035); border-color: var(--border); padding: 8px 10px; }
+  .playlist-card { padding: 15px; }
+  .pl-tab { border-color: rgba(255,255,255,.045); }
+  .pl-tab.active { background: linear-gradient(135deg, #ed3b75, #a8174b); color: #fff; box-shadow: 0 5px 16px rgba(197,31,89,.25); }
+  .track-item { border: 1px solid transparent; padding: 9px; border-radius: 14px; }
+  .track-item.playing { border-color: rgba(240,68,123,.24); background: linear-gradient(90deg, rgba(197,31,89,.13), rgba(197,31,89,.035)); }
+  button, select, input[type="search"], input[type="text"] { border-color: var(--border); }
+  button.primary { background: linear-gradient(135deg, #e83c76, #a9164b); color: #fff; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; }
+  @media (max-width: 420px) {
+    .player-card { padding: 14px 12px; border-radius: 21px; }
+    .media-box { max-width: min(100%, 330px); border-radius: 19px; }
+    .spotify-play-btn { width: 62px; height: 62px; }
+    .skip-controls button { font-size: .7rem; padding-inline: 4px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  }
+</style>
+
 </body>
 </html>
