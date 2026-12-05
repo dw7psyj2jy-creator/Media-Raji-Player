@@ -3563,6 +3563,10 @@
           e.stopPropagation();
           await toggleLikeTrack(item);
         });
+        const qBtn = document.createElement('button');
+        qBtn.type = 'button'; qBtn.className = 'row-heart-btn rj-q'; qBtn.title = 'التشغيل التالي'; qBtn.textContent = '+';
+        qBtn.addEventListener('click', e => { e.stopPropagation(); if (window.rjQueueAdd) window.rjQueueAdd(item.uid); });
+        rowActions.appendChild(qBtn);
         rowActions.appendChild(likeBtn);
 
         const otherRegularLists = playlists.filter(p => p.id !== item.playlistId && p.id !== LIKED_PL_ID);
@@ -4440,7 +4444,7 @@ button.primary{box-shadow:0 4px 16px rgba(155,34,71,.45)}
     [data-font="baghdad"] { --font-family: "Baghdad", -apple-system, sans-serif; }
     [data-font="kufi"] { --font-family: "KufiStandardGK", -apple-system, sans-serif; }
 </style>
-<script src="features.js?v=20"></script>
-<script src="ui.js?v=20"></script>
+<script src="features.js?v=21"></script>
+<script src="ui.js?v=21"></script>
 </body>
 </html>
